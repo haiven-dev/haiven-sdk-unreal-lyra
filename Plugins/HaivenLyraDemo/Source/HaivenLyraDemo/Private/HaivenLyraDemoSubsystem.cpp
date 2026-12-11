@@ -677,7 +677,7 @@ void UHaivenLyraDemoSubsystem::ReleaseChat()
 	bChatFocused = false;
 }
 
-void UHaivenLyraDemoSubsystem::HandleChatMessage(const FHaivenChatMessageV0& Message)
+void UHaivenLyraDemoSubsystem::HandleChatMessage(const FHaivenChatMessage& Message)
 {
 	if (Message.ChannelId != ChannelId || !Message.bHasContent) return;
 	// Our own sends already have a line, keyed by client message id.
@@ -1005,7 +1005,7 @@ void UHaivenLyraDemoSubsystem::RefreshEntitlements()
 	Read->Activate();
 }
 
-void UHaivenLyraDemoSubsystem::HandleEntitlementsUpdated(const FHaivenEntitlementsUpdatedV0& Payload)
+void UHaivenLyraDemoSubsystem::HandleEntitlementsUpdated(const FHaivenEntitlementsUpdated& Payload)
 {
 	// The push is a refresh hint: it carries a projection version, not the entitlements.
 	RefreshEntitlements();

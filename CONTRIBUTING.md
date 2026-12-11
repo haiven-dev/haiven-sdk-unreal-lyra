@@ -6,6 +6,9 @@ Contributions to the Haiven plugins in this repository are welcome:
 - `Plugins/HaivenLyraDemo`
 - `Plugins/HaivenLyraInventory`
 
+Contributions are accepted under the Apache License, Version 2.0. See
+[LICENSE](LICENSE).
+
 Lyra is Epic's sample. Keep its license, notices, and existing project
 files intact when your change does not require otherwise. Do not add Fab
 or Marketplace content.

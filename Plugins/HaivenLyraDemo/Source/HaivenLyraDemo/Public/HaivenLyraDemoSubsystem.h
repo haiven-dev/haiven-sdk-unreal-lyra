@@ -37,8 +37,8 @@ class UHaivenSubsystem;
 class UNetDriver;
 class UWorld;
 enum class EHaivenRealtimeState : uint8;
-struct FHaivenChatMessageV0;
-struct FHaivenEntitlementsUpdatedV0;
+struct FHaivenChatMessage;
+struct FHaivenEntitlementsUpdated;
 struct FHaivenGameCredential;
 struct FHaivenHttpResult;
 struct FHaivenOutgoingChatMessage;
@@ -258,7 +258,7 @@ private:
 	void HandleAuthExpired();
 
 	UFUNCTION()
-	void HandleChatMessage(const FHaivenChatMessageV0& Message);
+	void HandleChatMessage(const FHaivenChatMessage& Message);
 
 	UFUNCTION()
 	void HandleOutgoingChat(const FHaivenOutgoingChatMessage& Message);
@@ -273,7 +273,7 @@ private:
 	void HandleChatHistoryFailed(const FHaivenHttpResult& Result);
 
 	UFUNCTION()
-	void HandleEntitlementsUpdated(const FHaivenEntitlementsUpdatedV0& Payload);
+	void HandleEntitlementsUpdated(const FHaivenEntitlementsUpdated& Payload);
 
 	UFUNCTION()
 	void HandleEntitlements(const FHaivenHttpResult& Result, const FHaivenRestAccountEntitlementsResponse& Response);

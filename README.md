@@ -50,7 +50,7 @@ that project.
 
 Releases are published on this repository's [GitHub Releases page](https://github.com/haiven-dev/haiven-sdk-unreal-lyra/releases). The Haiven plugins in this repository are published from Haiven's SDK source, and Haiven's release pipeline builds and publishes every release from that source after a maintainer review. Nothing in this repository cuts a release: there is no release workflow, release pull request, or tag to push here.
 
-Each release carries `haiven-lyra-demo-plugin-<version>.zip` (the HaivenLyraDemo plugin), `haiven-lyra-inventory-plugin-<version>.zip` (the HaivenLyraInventory plugin), and `SHA256SUMS`, the SHA-256 digest of every asset in `sha256sum` format. Each zip has one top-level folder named after its plugin, for `<Project>/Plugins/`. The Lyra project itself is Epic sample code, which releases do not attach. The release notes list each asset with its digest and name the source commit it was built from.
+Each release carries `haiven-lyra-demo-plugin-<version>-source.zip` (the HaivenLyraDemo plugin source), `haiven-lyra-inventory-plugin-<version>-source.zip` (the HaivenLyraInventory plugin source), `DOWNLOADS.md`, which says which file to download, and `SHA256SUMS`, the SHA-256 digest of every asset in `sha256sum` format. Files ending in `-source` are source; everything else is a ready-to-use binary. Each zip has one top-level folder named after its plugin, for `<Project>/Plugins/`. The Lyra project itself is Epic sample code, which releases do not attach. The release notes list each asset with its digest and name the source commit it was built from.
 
 A release is tagged `v<version>`. Haiven's SDK and demo repositories share one version line, which follows [Semantic Versioning](https://semver.org/): the repositories in one release carry the same version, so this demo's release has the same major.minor as the [haiven-sdk-unreal](https://github.com/haiven-dev/haiven-sdk-unreal) release it ships with. A release can cover only some of the repositories, so a fix or feature that only affects this demo can ship without a haiven-sdk-unreal release, and this repository's version numbers can skip. A version with a pre-release suffix (`v1.2.3-rc.1`) is published as a GitHub pre-release and is never marked Latest.
 
@@ -62,7 +62,13 @@ Source updates arrive as pull requests into `main`. Contributions are welcome as
 
 Lyra is covered by the Unreal Engine license that came with your copy of it.
 See the [Lyra sample documentation](https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine).
-The Haiven plugin's license is [Plugins/Haiven/LICENSE.md](Plugins/Haiven/LICENSE.md).
+Lyra itself is not in this repository.
+
+Haiven's files here are licensed under the Apache License, Version 2.0 (SPDX
+`Apache-2.0`): the plugins under `Plugins/`, the fixtures in
+`Content/HaivenTestFixtures`, and Haiven's changes in `patches/`. The terms are
+in [LICENSE](LICENSE), and each plugin directory carries the same text in its
+`LICENSE.md`. The license does not cover the Lyra files the patches apply to.
 
 Review changes to the Haiven plugins as GitHub pull requests. This repository
 runs no checks of its own, and nothing here cooks Lyra; that needs Lyra's Fab
@@ -164,6 +170,9 @@ This table summarizes the SDK used by this demo. The demo exercises the features
 | REST | ○ |
 | Game login handoff | ○ |
 | P2P sessions | ○ |
+| Credential lifecycle | ✅ |
+| GUIDE | ✅ |
+| Chat | ○ |
 | API surface | ✅ |
 | Product | ~ |
 | Developer experience | ~ |

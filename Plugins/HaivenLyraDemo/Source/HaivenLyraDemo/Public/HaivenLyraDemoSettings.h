@@ -21,12 +21,12 @@ class HAIVENLYRADEMO_API UHaivenLyraDemoSettings : public UDeveloperSettings
 	GENERATED_BODY()
 
 public:
-	/** REST base URL including the version prefix, for example https://api.haiven.gg/v0. */
+	/** REST base URL including the version prefix, for example https://haiven.gg/v0. */
 	UPROPERTY(Config, EditAnywhere, Category = "Haiven")
 	FString BaseUrl;
 
 	/**
-	 * Realtime socket URL, for example wss://api.haiven.gg/v0/ws. The Haiven
+	 * Realtime socket URL, for example wss://haiven.gg/v0/ws. The Haiven
 	 * plugin does not derive it from BaseUrl and accepts ws:// only on loopback.
 	 */
 	UPROPERTY(Config, EditAnywhere, Category = "Haiven")
@@ -45,7 +45,7 @@ public:
 
 	/**
 	 * The Haiven page that starts a game login, for example
-	 * https://app.haiven.gg/connect/game. Leave empty to hide Sign in with Haiven;
+	 * https://haiven.gg/connect/game. Leave empty to hide Sign in with Haiven;
 	 * HAIVEN_DEMO_ACCESS_TOKEN still works without it.
 	 */
 	UPROPERTY(Config, EditAnywhere, Category = "Haiven|Sign In")
