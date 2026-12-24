@@ -861,7 +861,11 @@ void UHaivenLyraDemoSubsystem::AttachAnalytics()
 	Sdk.Name = "haiven-unreal";
 	Sdk.Version = "0.0.0";
 	Context.Sdk = MoveTemp(Sdk);
-	AnalyticsBridge = FHaivenAnalytics::CreateForSubsystem(Haiven, MoveTemp(Context));
+	// HAIVEN_DEMO_ANALYTICS is the presenter's opt-in, which is the Extended consent the
+	// demo's session events need; the batcher's default sends nothing.
+	Haiven::FAnalyticsBatcherOptions Options;
+	Options.Consent = Haiven::ETelemetryConsent::Extended;
+	AnalyticsBridge = FHaivenAnalytics::CreateForSubsystem(Haiven, MoveTemp(Context), Options);
 	TWeakPtr<FHaivenAnalytics, ESPMode::ThreadSafe> WeakBridge = AnalyticsBridge;
 	DemoAnalytics->SetEnqueue([WeakBridge](const FString& Type, const FString& PropertiesJson)
 	{
